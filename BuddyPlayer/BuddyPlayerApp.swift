@@ -175,7 +175,6 @@ struct PlayerView: View {
     @EnvironmentObject private var model: PlayerModel
     @State private var showCaregiver = false
     @State private var dragStart: Date?
-    @State private var isVideoPickerPresented = false
     @StateObject private var voice = VoiceCommandController()
     var body: some View {
         ZStack {
@@ -230,20 +229,6 @@ struct PlayerView: View {
                     Button("Caregiver") { showCaregiver = true }.font(.headline).padding(18).background(.black.opacity(0.5)).foregroundStyle(.white).clipShape(Capsule())
                 }.padding()
                 Spacer()
-                if !model.isTransitioning && !model.isChanging {
-                    Button {
-                        model.isVideoPickerPresented.toggle()
-                    } label: {
-                        Image(systemName: model.isVideoPickerPresented ? "chevron.up" : "chevron.down")
-                            .font(.system(size: 28, weight: .medium, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.7))
-                            .frame(width: 44, height: 44)
-                            .accessibilityLabel(model.isVideoPickerPresented ? "Hide video list" : "Show video list")
-                    }.accessibilityLabel(model.isVideoPickerPresented ? "Hide video list" : "Show video list")
-                    .accessibilityIdentifier("videoPickerButton")
-                    .tint(.white.opacity(0.7))
-                    .padding(.bottom, 16)
-                }
             }
             if voice.isListening {
                 VStack { HStack { Image(systemName: "mic.fill"); Text("Listening for caregiver") }.font(.headline).padding(.horizontal, 18).padding(.vertical, 12).background(.black.opacity(0.65)).foregroundStyle(.white).clipShape(Capsule()); Spacer() }.padding(.top, 76)
@@ -372,7 +357,56 @@ struct YouTubePlayerView: UIViewRepresentable {
 
 struct CaregiverView: View {
     @EnvironmentObject private var model: PlayerModel
-    var body: some View { NavigationStack { Form { Section("Swipe sensitivity") { VStack(alignment: .leading) { Text("Minimum distance: \(Int(model.minimumDistance)) pt"); Slider(value: $model.minimumDistance, in: 40...300, step: 10) }; VStack(alignment: .leading) { Text("Cooldown: \(model.cooldown, specifier: "%.1f") sec"); Slider(value: $model.cooldown, in: 0...10, step: 0.5) } }; Section("Child controls") { Toggle("Show large Next button", isOn: $model.showNextButton) }; Section("Voice control") { Toggle("Listen for ‘Next video’", isOn: $model.voiceEnabled); Text("Optional caregiver command. No audio is recorded.").font(.footnote).foregroundStyle(.secondary) }; Section("Local swipe log") { Text(model.lastSwipe).font(.callout).foregroundStyle(.secondary) } }.navigationTitle("Caregiver settings") } }
+    @State private var isPickerPresented = false
+    var body: some View {
+        NavigationStack {
+            ZStack(alignment: .bottom) {
+                Form {
+                    Section("Swipe sensitivity") { VStack(alignment: .leading) { Text("Minimum distance: \(Int(model.minimumDistance)) pt"); Slider(value: $model.minimumDistance, in: 40...300, step: 10) }; VStack(alignment: .leading) { Text("Cooldown: \(model.cooldown, specifier: "%.1f") sec"); Slider(value: $model.cooldown, in: 0...10, step: 0.5) } }
+                    Section("Child controls") { Toggle("Show large Next button", isOn: $model.showNextButton) }
+                    Section("Voice control") { Toggle("Listen for ‘Next video’", isOn: $model.voiceEnabled); Text("Optional caregiver command. No audio is recorded.").font(.footnote).foregroundStyle(.secondary) }
+                    Section("Local swipe log") { Text(model.lastSwipe).font(.callout).foregroundStyle(.secondary) }
+                }
+                Button { isPickerPresented.toggle() } label: {
+                    Image(systemName: isPickerPresented ? "chevron.up" : "chevron.down")
+                        .font(.body.weight(.semibold)).frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(isPickerPresented ? "Hide video list" : "Show video list")
+                .accessibilityIdentifier("videoPickerButton")
+                .foregroundStyle(.white).background(.black.opacity(0.75)).clipShape(Circle()).padding(.bottom, 18)
+                if isPickerPresented { CaregiverVideoPickerView(isPresented: $isPickerPresented).environmentObject(model) }
+            }
+            .navigationTitle("Caregiver settings")
+        }
+    }
+}
+
+struct CaregiverVideoPickerView: View {
+    @EnvironmentObject private var model: PlayerModel
+    @Binding var isPresented: Bool
+    var body: some View {
+        VStack(spacing: 0) {
+            Capsule().fill(.secondary).frame(width: 40, height: 5).padding(.vertical, 10)
+            HStack { Text("Approved videos").font(.headline); Spacer(); Text("\(model.playlist.count)").foregroundStyle(.secondary) }.padding(.horizontal)
+            ScrollView {
+                LazyVStack(spacing: 8) {
+                    ForEach(Array(model.playlist.enumerated()), id: \.element.id) { index, item in
+                        Button {
+                            guard index != model.index, !model.isChanging, !model.isTransitioning else { return }
+                            model.selectVideo(at: index); isPresented = false
+                        } label: {
+                            HStack(spacing: 12) {
+                                if let youtubeID = item.youtubeID, let url = URL(string: "https://i.ytimg.com/vi/\(youtubeID)/hqdefault.jpg") { AsyncImage(url: url) { image in image.resizable().scaledToFill() } placeholder: { Color.gray.opacity(0.3) }.frame(width: 96, height: 54).clipShape(RoundedRectangle(cornerRadius: 8)) }
+                                VStack(alignment: .leading) { Text(item.title).font(.body.weight(.medium)); Text("Video \(index + 1) of \(model.playlist.count)").font(.caption).foregroundStyle(.secondary) }
+                                Spacer(); if index == model.index { Image(systemName: "checkmark.circle.fill") }
+                            }.padding(10).foregroundStyle(.primary).background(index == model.index ? Color.accentColor.opacity(0.2) : Color.clear).clipShape(RoundedRectangle(cornerRadius: 10))
+                        }.disabled(model.isChanging || model.isTransitioning).accessibilityLabel("\(item.title), video \(index + 1) of \(model.playlist.count)").accessibilityAddTraits(index == model.index ? .isSelected : [])
+                    }
+                }.padding()
+            }
+        }.frame(maxWidth: .infinity).frame(maxHeight: 600).background(.regularMaterial).clipShape(RoundedRectangle(cornerRadius: 20)).shadow(radius: 20).padding(.horizontal, 12).padding(.bottom, 70)
+            .transition(.move(edge: .bottom).combined(with: .opacity)).zIndex(2)
+    }
 }
 
 extension Color { init(hex: String) { self.init(red: Double(Int(hex.prefix(2), radix: 16) ?? 0)/255, green: Double(Int(hex.dropFirst(2).prefix(2), radix: 16) ?? 0)/255, blue: Double(Int(hex.dropFirst(4), radix: 16) ?? 0)/255) } }
