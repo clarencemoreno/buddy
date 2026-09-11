@@ -12,8 +12,8 @@
 ## 1. Model contract
 
 - [ ] In `BuddyPlayer/BuddyPlayerApp.swift`, add `@Published var isVideoPickerPresented = false` to `PlayerModel` only if picker state must be shared across views; otherwise keep presentation state local to `PlayerView`.
-- [ ] Add `func selectVideo(at index: Int, source: String = "caregiver")` to `PlayerModel`.
-- [ ] Guard invalid indexes, the current index, `isTransitioning`, and `isChanging`.
+- [x] Add `func selectVideo(at index: Int, source: String = "caregiver")` to `PlayerModel`.
+- [x] Guard invalid indexes, the current index, `isTransitioning`, and `isChanging`.
 - [ ] Make valid selection update `lastAccepted`, set `isChanging = true`, set `isLoading = true`, and set `isPlaying = false` before changing the index.
 - [ ] Reuse the existing transition timing and animation used by `next(source:)`; do not create a second playback path.
 - [ ] After the selected index is active, set `isPlaying = true`, clear transition state, and call `VideoPreloader.shared.preload` for the item after the selected item.
@@ -22,11 +22,11 @@
 ## 2. Caregiver presentation control
 
 - [ ] In `PlayerView`, add local `@State private var isVideoPickerPresented = false`.
-- [ ] Add a regular-sized button anchored at the bottom edge of the caregiver-visible player controls.
-- [ ] Use `Image(systemName: "chevron.down")` when closed and `Image(systemName: "chevron.up")` when open.
-- [ ] Add a visible hit target of at least 44×44 points without making the icon visually large.
+- [x] Add a regular-sized button anchored at the bottom edge of the caregiver-visible player controls.
+- [x] Use `Image(systemName: "chevron.down")` when closed and `Image(systemName: "chevron.up")` when open.
+- [x] Add a visible hit target of at least 44×44 points without making the icon visually large.
 - [ ] Toggle only picker presentation; the button must not call `next`, alter `isPlaying`, or create a player.
-- [ ] Present the picker as a floating overlay/sheet rather than navigating away from the player.
+- [x] Present the picker as a floating overlay/sheet rather than navigating away from the player.
 - [ ] Add a dimmed backdrop behind the panel that dismisses the panel only when the caregiver taps outside the panel.
 
 ## 3. Picker panel UI
