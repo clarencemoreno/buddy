@@ -1,0 +1,194 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 71;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		20 /* playlist.json in Resources */ = {isa = PBXBuildFile; fileRef = 19 /* playlist.json */; };
+		6 /* BuddyPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1 /* BuddyPlayerApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		1 /* BuddyPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPlayerApp.swift; sourceTree = "<group>"; };
+		18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		19 /* playlist.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = playlist.json; sourceTree = "<group>"; };
+		5BA554403053B6E900CD3477 /* BuddyPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BuddyPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3 /* BuddyPlayer */ = {
+			isa = PBXGroup;
+			children = (
+				1 /* BuddyPlayerApp.swift */,
+				18 /* Info.plist */,
+				19 /* playlist.json */,
+			);
+			path = BuddyPlayer;
+			sourceTree = "<group>";
+		};
+		4 = {
+			isa = PBXGroup;
+			children = (
+				3 /* BuddyPlayer */,
+				5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5BA554403053B6E900CD3477 /* BuddyPlayer.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		10 /* BuddyPlayer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12 /* Build configuration list for PBXNativeTarget "BuddyPlayer" */;
+			buildPhases = (
+				9 /* Frameworks */,
+				8 /* Sources */,
+				7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BuddyPlayer;
+			productName = BuddyPlayer;
+			productReference = 5BA554403053B6E900CD3477 /* BuddyPlayer.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		11 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2660;
+			};
+			buildConfigurationList = 13 /* Build configuration list for PBXProject "BuddyPlayer" */;
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = 4;
+			productRefGroup = 5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				10 /* BuddyPlayer */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				20 /* playlist.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6 /* BuddyPlayerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		14 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEVELOPMENT_TEAM = 7A48UQELPK;
+				INFOPLIST_FILE = BuddyPlayer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.buddy.player;
+				PRODUCT_NAME = BuddyPlayer;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		15 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEVELOPMENT_TEAM = 7A48UQELPK;
+				INFOPLIST_FILE = BuddyPlayer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.buddy.player;
+				PRODUCT_NAME = BuddyPlayer;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+		16 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		17 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12 /* Build configuration list for PBXNativeTarget "BuddyPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				14 /* Debug */,
+				15 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		13 /* Build configuration list for PBXProject "BuddyPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				16 /* Debug */,
+				17 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 11 /* Project object */;
+}
