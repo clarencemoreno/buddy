@@ -1,5 +1,14 @@
 # Granular implementation tasks
 
+## Worker communication contract
+
+- [ ] Treat this directory as the source of truth for the work; do not invent requirements outside `proposal.md`, `design.md`, and this file.
+- [ ] Before coding, add a short `implementation-report.md` in this directory with the worker name, branch name, planned task order, and any blocked assumptions.
+- [ ] Mark each task checkbox complete only after implementing and verifying that task; leave failed or unverified tasks unchecked.
+- [ ] In `implementation-report.md`, record every changed source file, each command run, its exit status, and any known limitations.
+- [ ] If a requirement cannot be implemented, document the blocker in `implementation-report.md` and stop rather than silently changing scope.
+- [ ] Commit the code, updated task checklist, and `implementation-report.md` together on the feature branch.
+
 ## 1. Model contract
 
 - [ ] In `BuddyPlayer/BuddyPlayerApp.swift`, add `@Published var isVideoPickerPresented = false` to `PlayerModel` only if picker state must be shared across views; otherwise keep presentation state local to `PlayerView`.
