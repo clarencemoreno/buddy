@@ -121,6 +121,7 @@ final class PlayerModel: ObservableObject {
     @Published var isLoading = true
     @Published var voiceEnabled: Bool { didSet { UserDefaults.standard.set(voiceEnabled, forKey: "voiceEnabled") } }
     @Published private(set) var lastSwipe: String { didSet { UserDefaults.standard.set(lastSwipe, forKey: "lastSwipe") } }
+    @Published var isVideoPickerPresented = false
     private var lastAccepted = Date.distantPast
     let playlist: [VideoItem]
     init() {
@@ -153,6 +154,20 @@ final class PlayerModel: ObservableObject {
             withAnimation(.easeInOut(duration: 0.25)) { self.isChanging = false }
         }
     }
+    func selectVideo(at index: Int, source: String = "caregiver") {
+        guard index >= 0, index < playlist.count, index != self.index, !isTransitioning, !isChanging else { return }
+        lastAccepted = Date(); isPlaying = false; lastSwipe = "Selected • \(source) • \(Date.now.formatted(date: .omitted, time: .shortened))"
+        isChanging = true
+        isLoading = true
+        withAnimation(.easeInOut(duration: 0.35)) { isTransitioning = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.38) {
+            withAnimation(.easeInOut(duration: 0.35)) { self.index = index; self.isPlaying = true; self.isTransitioning = false }
+            if self.playlist.count > 1, let id = self.playlist[(self.index + 1) % self.playlist.count].youtubeID { VideoPreloader.shared.preload(id) }
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + max(0.7, cooldown)) {
+            withAnimation(.easeInOut(duration: 0.25)) { self.isChanging = false }
+        }
+    }
     func logIgnored(_ reason: String) { lastSwipe = "Ignored • \(reason)" }
 }
 
@@ -160,6 +175,7 @@ struct PlayerView: View {
     @EnvironmentObject private var model: PlayerModel
     @State private var showCaregiver = false
     @State private var dragStart: Date?
+    @State private var isVideoPickerPresented = false
     @StateObject private var voice = VoiceCommandController()
     var body: some View {
         ZStack {
@@ -214,6 +230,20 @@ struct PlayerView: View {
                     Button("Caregiver") { showCaregiver = true }.font(.headline).padding(18).background(.black.opacity(0.5)).foregroundStyle(.white).clipShape(Capsule())
                 }.padding()
                 Spacer()
+                if !model.isTransitioning && !model.isChanging {
+                    Button {
+                        model.isVideoPickerPresented.toggle()
+                    } label: {
+                        Image(systemName: model.isVideoPickerPresented ? "chevron.up" : "chevron.down")
+                            .font(.system(size: 28, weight: .medium, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.7))
+                            .frame(width: 44, height: 44)
+                            .accessibilityLabel(model.isVideoPickerPresented ? "Hide video list" : "Show video list")
+                    }.accessibilityLabel(model.isVideoPickerPresented ? "Hide video list" : "Show video list")
+                    .accessibilityIdentifier("videoPickerButton")
+                    .tint(.white.opacity(0.7))
+                    .padding(.bottom, 16)
+                }
             }
             if voice.isListening {
                 VStack { HStack { Image(systemName: "mic.fill"); Text("Listening for caregiver") }.font(.headline).padding(.horizontal, 18).padding(.vertical, 12).background(.black.opacity(0.65)).foregroundStyle(.white).clipShape(Capsule()); Spacer() }.padding(.top, 76)
