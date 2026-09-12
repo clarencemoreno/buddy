@@ -183,7 +183,7 @@ struct PlayerView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 20).fill(Color(hex: model.current.color))
                     if let youtubeID = model.current.youtubeID {
-                        YouTubePlayerView(videoID: youtubeID, isPlaying: model.isPlaying) { model.isLoading = false }
+                        YouTubePlayerView(videoID: youtubeID, isPlaying: model.isPlaying, onReady: { model.isLoading = false }, onEnded: { model.next(source: "ended") })
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .clipShape(RoundedRectangle(cornerRadius: 20))
                             .id("\(youtubeID)-\(model.isPlaying)")
@@ -301,13 +301,16 @@ struct YouTubePlayerView: UIViewRepresentable {
     let videoID: String
     let isPlaying: Bool
     let onReady: () -> Void
+    let onEnded: () -> Void
     func makeUIView(context: Context) -> WKWebView {
         context.coordinator.onReady = onReady
+        context.coordinator.onEnded = onEnded
         PlaybackCoordinator.shared.begin(context.coordinator.sessionID)
         let config = WKWebViewConfiguration()
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
         config.defaultWebpagePreferences.allowsContentJavaScript = true
+        config.userContentController.add(context.coordinator, name: "playerEvent")
         let view = WKWebView(frame: .zero, configuration: config)
         view.scrollView.isScrollEnabled = false
         view.allowsBackForwardNavigationGestures = false
@@ -317,6 +320,7 @@ struct YouTubePlayerView: UIViewRepresentable {
     }
     func updateUIView(_ view: WKWebView, context: Context) {
         context.coordinator.onReady = onReady
+        context.coordinator.onEnded = onEnded
         PlaybackCoordinator.shared.begin(context.coordinator.sessionID)
         if context.coordinator.loadedID == videoID {
             guard context.coordinator.loadedPlaying != isPlaying else { return }
@@ -329,7 +333,7 @@ struct YouTubePlayerView: UIViewRepresentable {
         context.coordinator.loadedID = videoID; context.coordinator.loadedPlaying = isPlaying
         let html = """
         <!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no'><style>html,body{width:100%;height:100%;margin:0;background:#000;overflow:hidden}iframe{display:block;width:100%;height:100%;border:0}</style></head>
-        <body><iframe src='https://www.youtube-nocookie.com/embed/\(videoID)?autoplay=\(isPlaying ? 1 : 0)&playsinline=1&mute=0&rel=0&modestbranding=1&controls=0&enablejsapi=1&origin=https%3A%2F%2Fwww.youtube-nocookie.com' allow='autoplay; encrypted-media' allowfullscreen></iframe></body></html>
+        <body><iframe id='player' src='https://www.youtube-nocookie.com/embed/\(videoID)?autoplay=\(isPlaying ? 1 : 0)&playsinline=1&mute=0&rel=0&modestbranding=1&controls=0&enablejsapi=1&origin=https%3A%2F%2Fwww.youtube-nocookie.com' allow='autoplay; encrypted-media' allowfullscreen></iframe><script>window.addEventListener('message',function(e){try{var d=typeof e.data==='string'?JSON.parse(e.data):e.data;if(d&&d.event==='onStateChange'&&d.info===0)window.webkit.messageHandlers.playerEvent.postMessage('ended');if(d&&d.event==='onError')window.webkit.messageHandlers.playerEvent.postMessage('error')}catch(x){}});</script></body></html>
         """
         view.loadHTMLString(html, baseURL: URL(string: "https://www.youtube-nocookie.com"))
     }
@@ -337,15 +341,24 @@ struct YouTubePlayerView: UIViewRepresentable {
     static func dismantleUIView(_ view: WKWebView, coordinator: Coordinator) {
         view.stopLoading()
         view.navigationDelegate = nil
+        view.configuration.userContentController.removeScriptMessageHandler(forName: "playerEvent")
         view.loadHTMLString("<html><body style='background:#000'></body></html>", baseURL: nil)
         PlaybackCoordinator.shared.end(coordinator.sessionID)
     }
-    final class Coordinator: NSObject, WKNavigationDelegate {
+    final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         let sessionID = UUID()
         var loadedID: String?
         var loadedPlaying: Bool?
         var onReady: (() -> Void)?
+        var onEnded: (() -> Void)?
+        private var didAdvanceForPlayback = false
+        func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+            guard message.name == "playerEvent", let event = message.body as? String else { return }
+            guard !didAdvanceForPlayback else { return }
+            if event == "ended" || event == "error" { didAdvanceForPlayback = true; onEnded?() }
+        }
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+            didAdvanceForPlayback = false
             onReady?()
             webView.evaluateJavaScript("document.querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*')")
         }
