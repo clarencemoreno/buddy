@@ -346,6 +346,7 @@ struct YouTubePlayerView: UIViewRepresentable {
         PlaybackCoordinator.shared.end(coordinator.sessionID)
     }
     final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
+        private static var mockConsumed = false
         let sessionID = UUID()
         var loadedID: String?
         var loadedPlaying: Bool?
@@ -361,6 +362,17 @@ struct YouTubePlayerView: UIViewRepresentable {
             didAdvanceForPlayback = false
             onReady?()
             webView.evaluateJavaScript("document.querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*')")
+            let arguments = ProcessInfo.processInfo.arguments
+            if !Self.mockConsumed && (arguments.contains("--mock-video-ended") || arguments.contains("--mock-video-error")) {
+                let event = arguments.contains("--mock-video-ended") ? "ended" : "error"
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+                    guard let self, !self.didAdvanceForPlayback else { return }
+                    Self.mockConsumed = true
+                    self.didAdvanceForPlayback = true
+                    self.onEnded?()
+                    _ = event
+                }
+            }
         }
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
             decisionHandler(navigationAction.navigationType == .other ? .allow : .cancel)
