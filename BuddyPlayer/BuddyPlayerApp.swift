@@ -361,7 +361,7 @@ struct YouTubePlayerView: UIViewRepresentable {
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             didAdvanceForPlayback = false
             onReady?()
-            webView.evaluateJavaScript("document.querySelector('iframe')?.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*')")
+            webView.evaluateJavaScript("var f=document.querySelector('iframe'); if(f){f.contentWindow.postMessage(JSON.stringify({event:'command',func:'setVolume',args:[60]}),'*'); f.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*')}")
             let arguments = ProcessInfo.processInfo.arguments
             if !Self.mockConsumed && (arguments.contains("--mock-video-ended") || arguments.contains("--mock-video-error")) {
                 let event = arguments.contains("--mock-video-ended") ? "ended" : "error"
