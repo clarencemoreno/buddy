@@ -12,4 +12,5 @@
 <key>NSSpeechRecognitionUsageDescription</key><string>Buddy recognizes the caregiver command “Next video”.</string>
 <key>UILaunchScreen</key><dict/>
 <key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
+<key>UIRequiresFullScreen</key><true/>
 </dict></plist>
