@@ -336,5 +336,174 @@
     "duration": 300.021354,
     "bytes": 15375579,
     "title": "SEAFOOD BOIL OVERLOAD | OUTDOOR COOKING"
+  },
+  {
+    "source_id": "vvdqkczRToc",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/vvdqkczRToc/segments/segment-01.mp4",
+      "staging/vvdqkczRToc/segments/segment-02.mp4",
+      "staging/vvdqkczRToc/segments/segment-03.mp4",
+      "staging/vvdqkczRToc/segments/segment-04.mp4",
+      "staging/vvdqkczRToc/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/vvdqkczRToc.mp4",
+    "duration": 300.021333,
+    "bytes": 12300571,
+    "title": "OVERLOAD FILIPINO BREAKFAST | OUTDOOR COOKING"
+  },
+  {
+    "source_id": "ntutg-JtfTE",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/ntutg-JtfTE/segments/segment-01.mp4",
+      "staging/ntutg-JtfTE/segments/segment-02.mp4",
+      "staging/ntutg-JtfTE/segments/segment-03.mp4",
+      "staging/ntutg-JtfTE/segments/segment-04.mp4",
+      "staging/ntutg-JtfTE/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/ntutg-JtfTE.mp4",
+    "duration": 300.021333,
+    "bytes": 13510194,
+    "title": "ADOBONG BISAYA | OUTDOOR COOKING"
+  },
+  {
+    "source_id": "Jg2pNyzdNHs",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/Jg2pNyzdNHs/segments/segment-01.mp4",
+      "staging/Jg2pNyzdNHs/segments/segment-02.mp4",
+      "staging/Jg2pNyzdNHs/segments/segment-03.mp4",
+      "staging/Jg2pNyzdNHs/segments/segment-04.mp4",
+      "staging/Jg2pNyzdNHs/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/Jg2pNyzdNHs.mp4",
+    "duration": 300.021333,
+    "bytes": 11432453,
+    "title": "LECHON KAWALI | PORK DINUGUAN | OUTDOOR COOKING"
+  },
+  {
+    "source_id": "D4WEEuDxHwQ",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/D4WEEuDxHwQ/segments/segment-01.mp4",
+      "staging/D4WEEuDxHwQ/segments/segment-02.mp4",
+      "staging/D4WEEuDxHwQ/segments/segment-03.mp4",
+      "staging/D4WEEuDxHwQ/segments/segment-04.mp4",
+      "staging/D4WEEuDxHwQ/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/D4WEEuDxHwQ.mp4",
+    "duration": 283.355333,
+    "bytes": 14346028,
+    "title": "MALASUGUE SOUP | OUTDOOR COOKING"
+  },
+  {
+    "source_id": "9BrEncz1LZg",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/9BrEncz1LZg/segments/segment-01.mp4",
+      "staging/9BrEncz1LZg/segments/segment-02.mp4",
+      "staging/9BrEncz1LZg/segments/segment-03.mp4",
+      "staging/9BrEncz1LZg/segments/segment-04.mp4",
+      "staging/9BrEncz1LZg/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/9BrEncz1LZg.mp4",
+    "duration": 300.021333,
+    "bytes": 15583520,
+    "title": "KBL KADYOS BABOY LANGKA | ILONGGO DISH"
+  },
+  {
+    "source_id": "-PV-X85fBSE",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/-PV-X85fBSE/segments/segment-01.mp4",
+      "staging/-PV-X85fBSE/segments/segment-02.mp4",
+      "staging/-PV-X85fBSE/segments/segment-03.mp4",
+      "staging/-PV-X85fBSE/segments/segment-04.mp4",
+      "staging/-PV-X85fBSE/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/-PV-X85fBSE.mp4",
+    "duration": 300.021333,
+    "bytes": 12991285,
+    "title": "CRISPY PUTOK BATOK | OUTDOOR COOKING"
+  },
+  {
+    "source_id": "npaqY3ocE-c",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/npaqY3ocE-c/segments/segment-01.mp4",
+      "staging/npaqY3ocE-c/segments/segment-02.mp4",
+      "staging/npaqY3ocE-c/segments/segment-03.mp4",
+      "staging/npaqY3ocE-c/segments/segment-04.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/npaqY3ocE-c.mp4",
+    "duration": 240.021333,
+    "bytes": 9897973,
+    "title": "PINOY ALMUSAL | MUKBANG PHILIPPINES"
+  },
+  {
+    "source_id": "CmTFFdb4oQg",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/CmTFFdb4oQg/segments/segment-01.mp4",
+      "staging/CmTFFdb4oQg/segments/segment-02.mp4",
+      "staging/CmTFFdb4oQg/segments/segment-03.mp4",
+      "staging/CmTFFdb4oQg/segments/segment-04.mp4",
+      "staging/CmTFFdb4oQg/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/CmTFFdb4oQg.mp4",
+    "duration": 300.021333,
+    "bytes": 15004381,
+    "title": "BULCACHONG | OXTAIL SOUP | MUKBANG PHILIPPINES"
+  },
+  {
+    "source_id": "zsOyy8d95_w",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/zsOyy8d95_w/segments/segment-01.mp4",
+      "staging/zsOyy8d95_w/segments/segment-02.mp4",
+      "staging/zsOyy8d95_w/segments/segment-03.mp4",
+      "staging/zsOyy8d95_w/segments/segment-04.mp4",
+      "staging/zsOyy8d95_w/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/zsOyy8d95_w.mp4",
+    "duration": 300.021333,
+    "bytes": 13178407,
+    "title": "SOUP NUMBER 5 | BEEF BONE MARROW"
+  },
+  {
+    "source_id": "rBkwQLRhzRk",
+    "category": "Mukbang Kautol",
+    "status": "success",
+    "reason": null,
+    "segments": [
+      "staging/rBkwQLRhzRk/segments/segment-01.mp4",
+      "staging/rBkwQLRhzRk/segments/segment-02.mp4",
+      "staging/rBkwQLRhzRk/segments/segment-03.mp4",
+      "staging/rBkwQLRhzRk/segments/segment-04.mp4",
+      "staging/rBkwQLRhzRk/segments/segment-05.mp4"
+    ],
+    "output_path": "offline_videos_ios_640/rBkwQLRhzRk.mp4",
+    "duration": 300.021333,
+    "bytes": 12516368,
+    "title": "LECHON BELLY | MUKBANG PHILIPPINES"
   }
 ]
