@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		20 /* playlist.json in Resources */ = {isa = PBXBuildFile; fileRef = 19 /* playlist.json */; };
+		32 /* mukbang_manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 33 /* mukbang_manifest.json */; };
 		21 /* carlisle_dino_00m13.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 22 /* carlisle_dino_00m13.m4a */; };
 		30 /* ant_grasshopper.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 31 /* ant_grasshopper.mp4 */; };
 		6 /* BuddyPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1 /* BuddyPlayerApp.swift */; };
@@ -28,6 +29,7 @@
 		1 /* BuddyPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPlayerApp.swift; sourceTree = "<group>"; };
 		18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		19 /* playlist.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = playlist.json; sourceTree = "<group>"; };
+		33 /* mukbang_manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = mukbang_manifest.json; sourceTree = "<group>"; };
 		22 /* carlisle_dino_00m13.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = VoiceAssets/carlisle_dino_00m13.m4a; sourceTree = "<group>"; };
 		31 /* ant_grasshopper.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = ant_grasshopper.mp4; sourceTree = "<group>"; };
 		9A1B2C3D02 /* BuddyPlayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPlayerTests.swift; sourceTree = "<group>"; };
@@ -52,6 +54,7 @@
 				1 /* BuddyPlayerApp.swift */,
 				18 /* Info.plist */,
 				19 /* playlist.json */,
+				33 /* mukbang_manifest.json */,
 				22 /* carlisle_dino_00m13.m4a */,
 				31 /* ant_grasshopper.mp4 */,
 			);
@@ -154,6 +157,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				20 /* playlist.json in Resources */,
+				32 /* mukbang_manifest.json in Resources */,
 				21 /* carlisle_dino_00m13.m4a in Resources */,
 				30 /* ant_grasshopper.mp4 in Resources */,
 			);

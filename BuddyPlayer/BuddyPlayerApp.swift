@@ -50,6 +50,20 @@ struct VideoItem: Identifiable, Codable, Equatable {
 }
 
 enum MediaResolver {
+    private struct OfflineManifestEntry: Decodable {
+        let source_id: String
+        let title: String
+        let output_path: String?
+    }
+
+    // Titles for approved videos whose playlist entry predates title metadata.
+    // The media filename remains the stable YouTube ID.
+    private static let offlineTitleManifest: [String: String] = [
+        "qAZmYj1m0qg": "Shopping Cart Song | CoComelon",
+        "LPFFV8D9ZdE": "Shopping Cart Song | CoComelon",
+        "HtBQTn2tlFc": "Super Muffin Man to the Rescue | CoComelon"
+    ]
+
     static func localURL(for item: VideoItem) -> URL? {
         guard let filename = item.localVideo, !filename.isEmpty else { return nil }
         // Imported media takes precedence over an identically named bundled
@@ -72,15 +86,45 @@ enum MediaResolver {
         return nil
     }
 
-    static func importedVideoItems() -> [VideoItem] {
+    static func importedVideoItems(matching playlistItems: [VideoItem] = []) -> [VideoItem] {
         guard let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return [] }
         let folder = documents.appendingPathComponent("offline_videos", isDirectory: true)
         guard let files = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
             .filter({ $0.pathExtension.lowercased() == "mp4" }) else { return [] }
-        return files.sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }.map {
-            VideoItem(id: "local-\($0.lastPathComponent)", title: $0.deletingPathExtension().lastPathComponent,
-                      youtubeID: nil, color: "5DBB63", symbol: "play.rectangle.fill", localVideo: "\($0.lastPathComponent)")
+        let titlesByVideoID: [String: String] = Dictionary(uniqueKeysWithValues: playlistItems.compactMap { item -> (String, String)? in
+            guard let youtubeID = item.youtubeID else { return nil }
+            return (youtubeID, item.title)
+        })
+        let manifestTitles: [String: String] = {
+            guard let url = Bundle.main.url(forResource: "mukbang_manifest", withExtension: "json"),
+                  let data = try? Data(contentsOf: url),
+                  let entries = try? JSONDecoder().decode([OfflineManifestEntry].self, from: data)
+            else { return [:] }
+            return Dictionary(uniqueKeysWithValues: entries.map { ($0.source_id, $0.title) })
+        }()
+        return files.sorted { $0.lastPathComponent.localizedStandardCompare($1.lastPathComponent) == .orderedAscending }.map { file in
+            let filename = file.lastPathComponent
+            let stem = file.deletingPathExtension().lastPathComponent
+            // Converted files normally retain the YouTube ID. Reuse the approved
+            // playlist title when available, while keeping the filename stable.
+            let friendlyTitle = manifestTitles[stem]
+                ?? offlineTitleManifest[stem]
+                ?? titlesByVideoID[stem].flatMap { $0.hasPrefix("Approved video") ? nil : $0 }
+                ?? friendlyOfflineFilename(stem)
+            return VideoItem(id: "local-\(filename)", title: friendlyTitle,
+                             youtubeID: titlesByVideoID[stem] == nil ? nil : stem,
+                             color: "5DBB63", symbol: "play.rectangle.fill", localVideo: filename)
         }
+    }
+
+    private static func friendlyOfflineFilename(_ stem: String) -> String {
+        let lowercased = stem.lowercased()
+        if lowercased.hasPrefix("video-"), let number = stem.split(separator: "-").last {
+            // These staged files came from the CoComelon batch, but their
+            // source IDs were not preserved during the original conversion.
+            return "CoComelon Video \(number)"
+        }
+        return "Offline Video \(stem)"
     }
 
     static func hasLocalMedia(for item: VideoItem) -> Bool {
@@ -466,7 +510,7 @@ final class PlayerModel: ObservableObject {
         if let url = Bundle.main.url(forResource: "playlist", withExtension: "json"),
            let data = try? Data(contentsOf: url),
            let items = try? JSONDecoder().decode([VideoItem].self, from: data), !items.isEmpty {
-            let imported = MediaResolver.importedVideoItems()
+            let imported = MediaResolver.importedVideoItems(matching: items)
             let knownLocalNames = Set(items.compactMap(\.localVideo))
             playlist = items + imported.filter { item in
                 guard let filename = item.localVideo else { return false }
@@ -1323,7 +1367,12 @@ struct CaregiverVideoPickerView: View {
                 }.padding()
             }
         }
-        .frame(maxWidth: .infinity).frame(maxHeight: 600)
+        // Reserve a real viewport for the picker. A max-only constraint can be
+        // compressed by the settings List on some simulator sheet layouts,
+        // making the scroll view appear to contain only a partial list.
+        .frame(maxWidth: .infinity)
+        .frame(height: min(600, max(300, UIScreen.main.bounds.height * 0.52)))
+        .layoutPriority(1)
         .background(.regularMaterial).clipShape(RoundedRectangle(cornerRadius: 20))
         .shadow(radius: 20).padding(.horizontal, 12).padding(.bottom, 70)
         .transition(.move(edge: .bottom).combined(with: .opacity)).zIndex(2)
