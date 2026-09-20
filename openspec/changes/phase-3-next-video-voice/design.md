@@ -1,23 +1,21 @@
 # Design
 
-## Recognition engine
+## Command routing
 
-The primary implementation uses the current native Speech framework:
+Speech recognition produces a normalized command enum rather than directly mutating playback:
 
-```text
-CaptureInputSequenceProvider
-        ↓
-SpeechAnalyzer actor
-        ↓
-SpeechTranscriber results AsyncSequence
-        ↓
-exact normalized phrase match: “next video”
-```
+- `nextVideo`
+- `fastForward`
+- `category(.cocomelon)`
+- `category(.food)`
+- `category(.abc)`
 
-`SpeechAnalyzer` owns the analysis session and is isolated as an actor. UI state is exposed through a `@MainActor` controller. Recognition output is treated as transient text; microphone buffers and recordings are never persisted.
+The playback model remains the single owner of selection and transport state. This prevents a category command and a next-video command from starting two players.
 
-The app checks locale support and required speech assets before listening. If the modern API is unavailable on a device, the feature remains disabled or uses a separately documented compatibility implementation.
+## Fast forward
 
-## Command policy
+The caregiver setting is persisted through `UserDefaults`, with a default of 30 seconds. The action seeks to `min(currentTime + interval, duration)` when duration is finite. If the player has no current item or no usable duration, the command is logged and ignored safely.
 
-Only the normalized phrase `next video` is actionable. Partial, unrelated, or low-confidence results are ignored. A successful command calls the existing singleton-controlled next-video action, which performs the normal transition and autoplay.
+## Category selection
+
+Category metadata should be explicit and stable in the playlist model. In online mode, select from approved category entries. In offline mode, filter the category to locally resolved files before selecting. If no matching item exists, leave the current player unchanged and show the existing calm availability feedback.

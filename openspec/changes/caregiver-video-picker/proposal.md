@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Implemented — core behavior is present; automated XCUITest and physical scrolling remain unverified.
 
 ## Summary
 

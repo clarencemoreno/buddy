@@ -1,0 +1,29 @@
+# Granular handoff tasks
+
+- [x] Bundle `VoiceAssets/carlisle_dino_00m13.m4a`.
+- [x] Add `dWMERmTv5z0` to the JSON playlist.
+- [x] Implement singleton native `AVAudioPlayer` narration playback.
+- [x] Stop narration before next-video and caregiver-selection transitions.
+- [x] Stop narration when the player view disappears.
+- [x] Disable narration playback temporarily while local video playback is validated.
+- [x] Build simulator app and verify the M4A exists in the `.app` bundle.
+- [x] Add optional local-media filename/schema to `VideoItem` without breaking existing JSON.
+- [x] Add an explicit persisted `offlineMode` setting with caregiver-only access.
+- [x] Derive and display the locally available video subset without mutating the source playlist order.
+- [x] Make next-video cycling wrap only within local videos while offline.
+- [x] Prevent YouTube/WKWebView loading in offline mode.
+- [x] Add a calm empty-local-library state when offline mode has no playable videos.
+- [x] Show local availability in the caregiver picker and prevent remote-only selection offline.
+- [x] Implement local `AVPlayer` resolver with YouTube fallback.
+- [x] Add one legally owned local MP4 fixture and verify offline launch/playback.
+- [x] Add `AVQueuePlayer` preloading for local next-video playback.
+- [x] Add deterministic tests for narration stop-on-tap, stop-on-selection, and idempotent ready callbacks.
+- [x] Add injectable local-player failure seam (`--mock-local-video-failure`) for deterministic simulator/device checks.
+- [x] Log `AVPlayerItem.status`, `AVPlayerItem.error`, `AVPlayerItem.presentationSize`, and `AVPlayer.timeControlStatus` through the native local player.
+- [x] Fail closed with a child-safe error panel when a local item fails or has no rendered video track after readiness.
+- [x] Add an executable XCTest target and run the existing offline assertions through the shared BuddyPlayer scheme; missing/corrupt-local-file assertions remain a separate follow-up.
+- [x] Test repeated end/error events advance at most once.
+- [x] Test rapid offline-mode toggles and preload teardown without a crash.
+- [ ] Test empty queue next/select operations are safe no-ops.
+- [ ] Verify airplane-mode behavior on a physical iPad.
+- [ ] Verify repeated tap, broad swipe, and `next video` cycling across at least three local videos in airplane mode.

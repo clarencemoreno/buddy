@@ -8,13 +8,30 @@
 
 /* Begin PBXBuildFile section */
 		20 /* playlist.json in Resources */ = {isa = PBXBuildFile; fileRef = 19 /* playlist.json */; };
+		21 /* carlisle_dino_00m13.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 22 /* carlisle_dino_00m13.m4a */; };
+		30 /* ant_grasshopper.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 31 /* ant_grasshopper.mp4 */; };
 		6 /* BuddyPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1 /* BuddyPlayerApp.swift */; };
+		9A1B2C3D01 /* BuddyPlayerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D02 /* BuddyPlayerTests.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9A1B2C3D10 /* BuddyPlayer test host proxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 11 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 10;
+			remoteInfo = BuddyPlayer;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		1 /* BuddyPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPlayerApp.swift; sourceTree = "<group>"; };
 		18 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		19 /* playlist.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = playlist.json; sourceTree = "<group>"; };
+		22 /* carlisle_dino_00m13.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = VoiceAssets/carlisle_dino_00m13.m4a; sourceTree = "<group>"; };
+		31 /* ant_grasshopper.mp4 */ = {isa = PBXFileReference; lastKnownFileType = file; path = ant_grasshopper.mp4; sourceTree = "<group>"; };
+		9A1B2C3D02 /* BuddyPlayerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BuddyPlayerTests.swift; sourceTree = "<group>"; };
+		9A1B2C3D03 /* BuddyPlayerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.xctest; includeInIndex = 0; path = BuddyPlayerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5BA554403053B6E900CD3477 /* BuddyPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BuddyPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -35,6 +52,8 @@
 				1 /* BuddyPlayerApp.swift */,
 				18 /* Info.plist */,
 				19 /* playlist.json */,
+				22 /* carlisle_dino_00m13.m4a */,
+				31 /* ant_grasshopper.mp4 */,
 			);
 			path = BuddyPlayer;
 			sourceTree = "<group>";
@@ -43,6 +62,7 @@
 			isa = PBXGroup;
 			children = (
 				3 /* BuddyPlayer */,
+				9A1B2C3D04 /* BuddyPlayerTests */,
 				5 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -50,9 +70,18 @@
 		5 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				9A1B2C3D03 /* BuddyPlayerTests.xctest */,
 				5BA554403053B6E900CD3477 /* BuddyPlayer.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		9A1B2C3D04 /* BuddyPlayerTests */ = {
+			isa = PBXGroup;
+			children = (
+				9A1B2C3D02 /* BuddyPlayerTests.swift */,
+			);
+			path = BuddyPlayerTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -75,6 +104,24 @@
 			productReference = 5BA554403053B6E900CD3477 /* BuddyPlayer.app */;
 			productType = "com.apple.product-type.application";
 		};
+		9A1B2C3D08 /* BuddyPlayerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A1B2C3D0F /* Build configuration list for PBXNativeTarget "BuddyPlayerTests" */;
+			buildPhases = (
+				9A1B2C3D09 /* Sources */,
+				9A1B2C3D0A /* Frameworks */,
+				9A1B2C3D0C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9A1B2C3D11 /* BuddyPlayer test host dependency */,
+			);
+			name = BuddyPlayerTests;
+			productName = BuddyPlayerTests;
+			productReference = 9A1B2C3D03 /* BuddyPlayerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -96,6 +143,7 @@
 			projectRoot = "";
 			targets = (
 				10 /* BuddyPlayer */,
+				9A1B2C3D08 /* BuddyPlayerTests */,
 			);
 		};
 /* End PBXProject section */
@@ -106,6 +154,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				20 /* playlist.json in Resources */,
+				21 /* carlisle_dino_00m13.m4a in Resources */,
+				30 /* ant_grasshopper.mp4 in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -120,7 +170,43 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9A1B2C3D09 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A1B2C3D01 /* BuddyPlayerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9A1B2C3D0A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9A1B2C3D11 /* BuddyPlayer test host dependency */ = {
+			isa = PBXTargetDependency;
+			target = 10 /* BuddyPlayer */;
+			targetProxy = 9A1B2C3D10 /* BuddyPlayer test host proxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9A1B2C3D0C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
 		14 /* Debug */ = {
@@ -167,6 +253,44 @@
 			};
 			name = Release;
 		};
+		9A1B2C3D0D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COPY_PHASE_STRICT = NO;
+				DEVELOPMENT_TEAM = 7A48UQELPK;
+				INFOPLIST_FILE = BuddyPlayerTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.buddy.player.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BuddyPlayer.app/BuddyPlayer";
+			};
+			name = Debug;
+		};
+		9A1B2C3D0E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COPY_PHASE_STRICT = NO;
+				DEVELOPMENT_TEAM = 7A48UQELPK;
+				INFOPLIST_FILE = BuddyPlayerTests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.buddy.player.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BuddyPlayer.app/BuddyPlayer";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -184,6 +308,15 @@
 			buildConfigurations = (
 				16 /* Debug */,
 				17 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9A1B2C3D0F /* Build configuration list for PBXNativeTarget "BuddyPlayerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A1B2C3D0D /* Debug */,
+				9A1B2C3D0E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

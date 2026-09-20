@@ -9,6 +9,16 @@
 - [ ] Add confidence threshold and 3-second cooldown.
 - [ ] Duck video audio while listening.
 - [ ] Connect recognition to the existing next-video/autoplay action.
+- [x] Add a persisted caregiver setting for the fast-forward interval, defaulting to 30 seconds.
+- [x] Add caregiver UI to select the fast-forward interval and validate positive values.
+- [x] Implement fast-forward seeking with duration and end-of-item clamping.
+- [ ] Add category metadata for CoComelon, Mukbang Kautol/food, and ABC entries.
+- [ ] Implement “Cocomelon” category selection and autoplay.
+- [ ] Implement “Food” category selection and autoplay for Mukbang Kautol.
+- [ ] Implement “ABC” category selection and autoplay.
+- [ ] Restrict category selection to local items while offline.
+- [ ] Ensure all voice commands share cooldown, confidence, audio-ducking, and error handling.
 - [ ] Add a calm listening indicator and permission/availability error state.
 - [ ] Log command outcome locally without storing audio.
-- [ ] Run end-to-end simulator/device tests for recognized, rejected, and repeated commands.
+- [ ] Add unit tests for interval persistence, seek clamping, empty categories, and offline filtering.
+- [ ] Run end-to-end simulator/device tests for recognized, rejected, repeated, and overlapping commands.

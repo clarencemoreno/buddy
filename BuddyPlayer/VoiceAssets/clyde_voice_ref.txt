@@ -1,0 +1,2 @@
+Hello quantitative trading models frequently suffer from severe out of sample performance
+decay caused by subtle forms.

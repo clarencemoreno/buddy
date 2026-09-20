@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+*.swp
+*~
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+
+# Temporary / Log files
+.logs/
+*.log
+
+# Large offline media downloads and temporary processing directories
+offline_downloads/
+offline_videos/
+offline_videos_ios/
+offline_videos_ios_640/
+offline_videos_ios_720/
+offline_videos_ios_compressed/
+offline_videos_ipad_validated/
+__pycache__/
+*.pyc
