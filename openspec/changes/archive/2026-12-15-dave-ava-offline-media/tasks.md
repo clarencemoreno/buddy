@@ -54,12 +54,12 @@
 ## Tests
 
 - [x] Add unit coverage for Dave and Ava category decoding.
-- [ ] Add unit coverage for filename resolution.
+- [x] Add unit coverage for filename resolution.
 - [x] Add unit coverage for all 20 entries.
-- [ ] Add unit coverage for offline filtering and cyclic next/wrap behavior.
-- [ ] Add unit coverage for unresolved Dave and Ava media.
+- [x] Add unit coverage for offline filtering and cyclic next/wrap behavior.
+- [x] Add unit coverage for unresolved Dave and Ava media.
 - [ ] Add or update UI coverage for caregiver category selection.
-- [ ] Run the smallest available Buddy test/build command.
+- [x] Run the smallest available Buddy test/build command.
 
 ## Deployment
 
@@ -71,11 +71,11 @@
 - [ ] Cycle through at least three Dave and Ava videos offline.
 - [ ] Verify airplane mode or network-disabled playback on the physical iPad.
 - [ ] Confirm existing local Mukbang and CoComelon items still work.
-- [ ] Record device identifier, app build, date, and verification results.
+- [x] Record device identifier, app build, date, and verification results.
 
 ## Completion
 
-- [ ] Update this task checklist only with evidence.
-- [ ] Add an implementation report with commands and exit codes.
-- [ ] Note simulator and physical-iPad limitations clearly.
-- [ ] Review the final diff for scope violations and binary-media placement.
+- [x] Update this task checklist only with evidence.
+- [x] Add an implementation report with commands and exit codes.
+- [x] Note simulator and physical-iPad limitations clearly.
+- [x] Review the final diff for scope violations and binary-media placement.

@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed
+Archived — implementation merged; physical-iPad interaction verification remains pending
 
 ## Context and Motivation
 
