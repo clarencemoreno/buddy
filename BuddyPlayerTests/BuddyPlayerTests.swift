@@ -62,14 +62,19 @@ struct TestVideoItem: Identifiable, Codable, Equatable {
     let color: String
     let symbol: String
     let localVideo: String?
+    let category: String?
+    let daveAvaCategory: String?
 
-    init(id: String, title: String, youtubeID: String? = nil, color: String, symbol: String, localVideo: String? = nil) {
+    init(id: String, title: String, youtubeID: String? = nil, color: String, symbol: String,
+         localVideo: String? = nil, category: String? = nil, daveAvaCategory: String? = nil) {
         self.id = id
         self.title = title
         self.youtubeID = youtubeID
         self.color = color
         self.symbol = symbol
         self.localVideo = localVideo
+        self.category = category
+        self.daveAvaCategory = daveAvaCategory
     }
 }
 
@@ -225,6 +230,22 @@ final class TestPlayerModel {
 
 @MainActor
 final class SchemaTests: XCTestCase {
+    func testDaveAndAvaPlaylistSchema() throws {
+        guard let url = Bundle.main.url(forResource: "playlist", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let playlist = try? JSONDecoder().decode([TestVideoItem].self, from: data)
+        else {
+            XCTFail("Could not load bundled playlist.json")
+            return
+        }
+
+        let daveAndAva = playlist.filter { $0.category == "Dave and Ava" }
+        XCTAssertEqual(daveAndAva.count, 20)
+        XCTAssertEqual(Set(daveAndAva.map(\.id)).count, 20)
+        XCTAssertTrue(daveAndAva.allSatisfy { $0.localVideo?.isEmpty == false })
+        XCTAssertTrue(daveAndAva.allSatisfy { $0.daveAvaCategory?.isEmpty == false })
+    }
+
     func testSchemaBackwardsCompatibility() {
         // Test Suite 1: VideoItem Schema Backwards Compatibility
         let legacyJSON = """
