@@ -23,15 +23,18 @@ struct VideoItem: Identifiable, Codable, Equatable {
     let color: String
     let symbol: String
     let localVideo: String?
+    let category: Category
+    let daveAvaCategory: String?
 
     enum Category: String, CaseIterable, Hashable {
         case cocomelon = "CoComelon"
         case abc = "ABC"
         case food = "Mukbang Kautol"
+        case daveAndAva = "Dave and Ava"
         case other = "Other"
     }
 
-    var category: Category {
+    private static func inferredCategory(for title: String) -> Category {
         let text = title.lowercased()
         if text.contains("mukbang") || text.contains("kautol") || text.contains("outdoor cooking") { return .food }
         if text.contains("abc") || text.contains("alphabet") || text.contains("phonics") { return .abc }
@@ -39,13 +42,45 @@ struct VideoItem: Identifiable, Codable, Equatable {
         return .other
     }
 
-    init(id: String, title: String, youtubeID: String? = nil, color: String, symbol: String, localVideo: String? = nil) {
+    init(id: String, title: String, youtubeID: String? = nil, color: String, symbol: String,
+         localVideo: String? = nil, category: Category? = nil, daveAvaCategory: String? = nil) {
         self.id = id
         self.title = title
         self.youtubeID = youtubeID
         self.color = color
         self.symbol = symbol
         self.localVideo = localVideo
+        self.category = category ?? Self.inferredCategory(for: title)
+        self.daveAvaCategory = daveAvaCategory
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case id, title, youtubeID, color, symbol, localVideo, category, daveAvaCategory
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decode(String.self, forKey: .id)
+        title = try container.decode(String.self, forKey: .title)
+        youtubeID = try container.decodeIfPresent(String.self, forKey: .youtubeID)
+        color = try container.decode(String.self, forKey: .color)
+        symbol = try container.decode(String.self, forKey: .symbol)
+        localVideo = try container.decodeIfPresent(String.self, forKey: .localVideo)
+        daveAvaCategory = try container.decodeIfPresent(String.self, forKey: .daveAvaCategory)
+        let explicitCategoryRaw = try container.decodeIfPresent(String.self, forKey: .category)
+        category = explicitCategoryRaw.flatMap(Category.init(rawValue:)) ?? Self.inferredCategory(for: title)
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(id, forKey: .id)
+        try container.encode(title, forKey: .title)
+        try container.encodeIfPresent(youtubeID, forKey: .youtubeID)
+        try container.encode(color, forKey: .color)
+        try container.encode(symbol, forKey: .symbol)
+        try container.encodeIfPresent(localVideo, forKey: .localVideo)
+        try container.encode(category.rawValue, forKey: .category)
+        try container.encodeIfPresent(daveAvaCategory, forKey: .daveAvaCategory)
     }
 }
 
